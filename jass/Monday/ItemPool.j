@@ -5,6 +5,11 @@ library ItemPoolLib requires IntListLib
 // 基于 IntList 的薄封装，提供物品类型专用的语义接口
 // ============================================================================
 
+// 创建一个空物品池并返回全局不重复的池ID
+function ItemPoolExCreate takes nothing returns integer
+    return IntListCreate()
+endfunction
+
 // 根据两个通用整数键获取固定物品池ID
 // 同一 keyType 和 keyValue 组合在当前游戏中始终返回同一个全局不重复的池ID
 function ItemPoolExGetKey takes integer keyType, integer keyValue returns integer

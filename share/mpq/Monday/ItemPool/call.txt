@@ -1,3 +1,10 @@
+[ItemPoolExCreate]
+title = "创建空物品池"
+description = "创建一个空物品池并返回池ID"
+comment = "返回全局不重复的池ID，请自行保存到全局变量管理"
+category = TC_MondayItemPool
+returns = integer
+
 [ItemPoolExGetKey]
 title = "获取物品池键"
 description = "根据键类型 ${Key} 和键值 ${Value} 获取固定物品池键"

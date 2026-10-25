@@ -1,3 +1,10 @@
+[IntListCreate]
+title = "创建空整数列表"
+description = "创建一个空整数列表并返回列表ID"
+comment = "返回全局不重复的列表ID，请自行保存到全局变量管理"
+category = TC_MondayIntList
+returns = integer
+
 [IntListGetKey]
 title = "获取整数列表ID"
 description = "获取整数列表ID（键类型 ${键类型}，键值 ${键值}）"

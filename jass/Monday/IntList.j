@@ -29,6 +29,11 @@ private function IntListCreateUniqueKey takes nothing returns integer
     return listId
 endfunction
 
+// 创建一个空整数列表并返回全局不重复的列表ID
+function IntListCreate takes nothing returns integer
+    return IntListCreateUniqueKey()
+endfunction
+
 // 根据两个通用整数键获取固定列表ID
 // 同一 keyType 和 keyValue 组合在当前游戏中始终返回同一个全局不重复的列表ID
 function IntListGetKey takes integer keyType, integer keyValue returns integer
