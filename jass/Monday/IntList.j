@@ -160,6 +160,25 @@ function IntListGetValue takes integer listId, integer index returns integer
     return LoadInteger(IntListHash, listId, index)
 endfunction
 
+// 交换列表中两个索引的值和对应权重
+// 索引从1开始；索引无效或相同时不操作
+function IntListSwap takes integer listId, integer firstIndex, integer secondIndex returns nothing
+    local integer size = LoadInteger(IntListHash, listId, 0)
+    local integer value
+    local integer weight
+
+    if firstIndex < 1 or firstIndex > size or secondIndex < 1 or secondIndex > size or firstIndex == secondIndex then
+        return
+    endif
+
+    set value = LoadInteger(IntListHash, listId, firstIndex)
+    set weight = LoadInteger(IntListHash, listId, -firstIndex)
+    call SaveInteger(IntListHash, listId, firstIndex, LoadInteger(IntListHash, listId, secondIndex))
+    call SaveInteger(IntListHash, listId, -firstIndex, LoadInteger(IntListHash, listId, -secondIndex))
+    call SaveInteger(IntListHash, listId, secondIndex, value)
+    call SaveInteger(IntListHash, listId, -secondIndex, weight)
+endfunction
+
 // 打乱列表中的条目顺序
 // 使用 Fisher-Yates 算法；整数值与对应权重会成对交换，总权重保持不变
 function IntListShuffle takes integer listId returns nothing

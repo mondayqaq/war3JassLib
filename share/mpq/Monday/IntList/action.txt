@@ -54,6 +54,20 @@ type = integer
 [[.args]]
 type = integer
 
+[IntListSwap]
+title = "[蝉] 交换整数列表索引"
+description = "交换整数列表 ${列表ID} 中索引 ${索引} 与索引 ${索引} 的值"
+comment = "索引从1开始；会同时交换对应权重；索引无效或相同时不操作"
+category = TC_MondayIntList
+[[.args]]
+type = integer
+[[.args]]
+type = integer
+default = "1"
+[[.args]]
+type = integer
+default = "1"
+
 [IntListShuffle]
 title = "[蝉] 打乱整数列表"
 description = "打乱整数列表 ${列表ID} 中的条目顺序"
