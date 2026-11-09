@@ -21,3 +21,12 @@ type = rect
 [[.args]]
 type = PositionType
 default = "PositionType_0"
+
+[DropAllUnitItems]
+title = "[单位] 丢弃所有物品"
+description = "将 ${单位} 的所有物品丢弃到脚下"
+comment = "直接移出物品栏并放到单位当前位置；从第6格向第1格依次处理"
+category = TC_Monday
+[[.args]]
+type = unit
+default = "GetTriggerUnit"

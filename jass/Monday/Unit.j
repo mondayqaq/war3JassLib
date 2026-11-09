@@ -116,6 +116,35 @@ function GetRandomEnemyUnitInRange takes player sourcePlayer, real x, real y, re
     return randomUnit
 endfunction
 
+// 丢弃单位所有物品到当前位置
+function DropAllUnitItems takes unit whichUnit returns nothing
+    local integer slot = 5
+    local item whichItem
+    local real x
+    local real y
+
+    if whichUnit == null then
+        return
+    endif
+
+    set x = GetUnitX(whichUnit)
+    set y = GetUnitY(whichUnit)
+
+    loop
+        exitwhen slot < 0
+        set whichItem = UnitItemInSlot(whichUnit, slot)
+
+        if whichItem != null then
+            call UnitRemoveItem(whichUnit, whichItem)
+            call SetItemPosition(whichItem, x, y)
+        endif
+
+        set slot = slot - 1
+    endloop
+
+    set whichItem = null
+endfunction
+
 // 移动单位到矩形区域
 function MoveUnitToRectPosition takes unit whichUnit, rect whichRect, integer positionType returns boolean
     local real array targetPos
