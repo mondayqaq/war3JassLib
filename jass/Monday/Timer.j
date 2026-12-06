@@ -83,21 +83,23 @@ endfunction
 // ============================================================================
 
 // 计时器回调函数 - 恢复单位
-private function ResumeUnitAfterBirth takes nothing returns nothing
+private function ResumeUnitAfterAnimation takes nothing returns nothing
     local timer expiredTimer = GetExpiredTimer()
     local integer timerId = GetHandleId(expiredTimer)
     local unit whichUnit = LoadUnitHandle(GlobalHash, timerId, 0)
+    local boolean wasPaused = LoadBoolean(GlobalHash, timerId, 1)
     
     // 检查单位是否仍然有效
     if whichUnit != null and GetUnitTypeId(whichUnit) != 0 then
-        // 恢复单位
-        call PauseUnit(whichUnit, false)
+        if wasPaused then
+            call PauseUnit(whichUnit, false)
+        endif
         // 重置单位动画
         call ResetUnitAnimation(whichUnit)
     endif
     
     // 清理哈希表数据
-    call RemoveSavedHandle(GlobalHash, timerId, 0)
+    call FlushChildHashtable(GlobalHash, timerId)
     
     // 销毁计时器
     call DestroyTimer(expiredTimer)
@@ -108,13 +110,14 @@ private function ResumeUnitAfterBirth takes nothing returns nothing
 endfunction
 
 /**
- * 播放单位出生动画
- * 暂停单位并播放出生动画，指定时间后自动恢复
- * 
+ * 播放单位动画，可选暂停单位，指定时间后重置动画
+ *
  * @param whichUnit 目标单位
+ * @param animation 动画名称
+ * @param pauseUnit 是否暂停单位
  * @param seconds 持续时间（秒）
  */
-function PlayUnitBirthAnimation takes unit whichUnit, real seconds returns nothing
+function PlayUnitAnimationTimed takes unit whichUnit, string animation, boolean pauseUnit, real seconds returns nothing
     local timer resumeTimer
     local integer timerId
     
@@ -127,24 +130,36 @@ function PlayUnitBirthAnimation takes unit whichUnit, real seconds returns nothi
         return
     endif
     
-    // 暂停单位
-    call PauseUnit(whichUnit, true)
+    if pauseUnit then
+        call PauseUnit(whichUnit, true)
+    endif
     
-    // 播放出生动画
-    call SetUnitAnimation(whichUnit, "birth")
+    call SetUnitAnimation(whichUnit, animation)
     
     // 创建计时器用于恢复单位
     set resumeTimer = CreateTimer()
     set timerId = GetHandleId(resumeTimer)
     
-    // 将单位保存到哈希表中
+    // 将单位和暂停状态保存到哈希表中
     call SaveUnitHandle(GlobalHash, timerId, 0, whichUnit)
+    call SaveBoolean(GlobalHash, timerId, 1, pauseUnit)
     
     // 设置计时器，在指定时间后执行恢复操作
-    call TimerStart(resumeTimer, seconds, false, function ResumeUnitAfterBirth)
+    call TimerStart(resumeTimer, seconds, false, function ResumeUnitAfterAnimation)
     
     // 清理计时器变量
     set resumeTimer = null
+endfunction
+
+/**
+ * 播放单位出生动画
+ * 暂停单位并播放出生动画，指定时间后自动恢复
+ * 
+ * @param whichUnit 目标单位
+ * @param seconds 持续时间（秒）
+ */
+function PlayUnitBirthAnimation takes unit whichUnit, real seconds returns nothing
+    call PlayUnitAnimationTimed(whichUnit, "birth", true, seconds)
 endfunction
 
 endlibrary
