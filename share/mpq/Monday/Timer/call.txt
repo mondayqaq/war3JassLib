@@ -5,6 +5,15 @@ comment = "从地图初始化开始计时，每0.1秒更新一次。"
 category = TC_Monday
 returns = real
 
+[IsTimerNull]
+title = "计时器是否为空"
+description = "${计时器} 为空"
+comment = "DestroyTimer 不会把变量置空，销毁后需要自行将变量设为 null。"
+category = TC_Monday
+returns = boolean
+[[.args]]
+type = timer
+
 [CheckUnitTimeInterval]
 title = "检查单位时间间隔"
 description = "检查 ${单位} 距离上次操作是否已经过（${时间} 秒，键值：${键值}）"

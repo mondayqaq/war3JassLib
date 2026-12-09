@@ -31,6 +31,17 @@ function GetGameTime takes nothing returns real
     return GameTime
 endfunction
 
+/**
+ * 判断计时器变量是否为空
+ * DestroyTimer 不会把变量置空，销毁后需要自行将变量设为 null
+ *
+ * @param whichTimer 目标计时器
+ * @returns true = 计时器为空
+ */
+function IsTimerNull takes timer whichTimer returns boolean
+    return whichTimer == null
+endfunction
+
 // ============================================================================
 // 单位时间间隔系统
 // 用于检查单位是否满足时间间隔要求（通用用途）
