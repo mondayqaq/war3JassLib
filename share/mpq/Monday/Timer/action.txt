@@ -52,3 +52,18 @@ comment = "单位死亡时调用，释放内存。"
 category = TC_Monday
 [[.args]]
 type = unit
+
+[SetUnitInvulnerableTimed]
+title = "[计时器] 设置单位无敌"
+description = "设置 ${单位} 无敌，持续时间 ${选项} ${秒} 秒"
+comment = "可增加负数以减少持续时间，若计算后持续时间小于等于0，立即取消无敌"
+category = TC_Monday
+[[.args]]
+type = unit
+default = "GetTriggerUnit"
+[[.args]]
+type = DurationOption
+default = "DurationOption_0"
+[[.args]]
+type = real
+default = "5"

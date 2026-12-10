@@ -7,6 +7,7 @@ library Timer requires CommonLib
 globals
     private timer GameTimeTimer = null
     private real GameTime = 0.0
+    private constant integer INVULNERABLE_TIMER_KEY = -32000
 endglobals
 
 // ============================================================================
@@ -171,6 +172,78 @@ endfunction
  */
 function PlayUnitBirthAnimation takes unit whichUnit, real seconds returns nothing
     call PlayUnitAnimationTimed(whichUnit, "birth", true, seconds)
+endfunction
+
+// ============================================================================
+// 定时无敌系统
+// 通过 GlobalHash 管理单位的无敌计时器
+// 单位 → 计时器：parentKey = 单位 handle id，childKey = INVULNERABLE_TIMER_KEY
+// 计时器 → 单位：parentKey = 计时器 handle id，childKey = 0
+// ============================================================================
+
+// 计时器到期回调：移除无敌并清理数据
+private function RemoveInvulnerableCallback takes nothing returns nothing
+    local timer t = GetExpiredTimer()
+    local integer timerId = GetHandleId(t)
+    local unit u = LoadUnitHandle(GlobalHash, timerId, 0)
+
+    if u != null and GetUnitTypeId(u) != 0 then
+        call SetUnitInvulnerable(u, false)
+        call RemoveSavedHandle(GlobalHash, GetHandleId(u), INVULNERABLE_TIMER_KEY)
+    endif
+
+    call FlushChildHashtable(GlobalHash, timerId)
+    call DestroyTimer(t)
+    set t = null
+    set u = null
+endfunction
+
+// 设置单位定时无敌
+// option: 0 = 设为（将剩余时间设为 duration）, 1 = 增加（在剩余时间基础上增加 duration，支持负数减少）
+// 若单位未绑定计时器，则设置无敌并启动计时器
+// 若单位已绑定计时器，则根据 option 调整剩余时间
+// 减少后剩余时间不足时立即移除无敌
+function SetUnitInvulnerableTimed takes unit whichUnit, integer option, real duration returns nothing
+    local integer unitId = GetHandleId(whichUnit)
+    local timer t
+    local real remaining
+
+    if whichUnit == null then
+        return
+    endif
+
+    if HaveSavedHandle(GlobalHash, unitId, INVULNERABLE_TIMER_KEY) then
+        // 已有无敌计时器，调整时间
+        set t = LoadTimerHandle(GlobalHash, unitId, INVULNERABLE_TIMER_KEY)
+        if option == 0 then
+            set remaining = duration
+        else
+            set remaining = TimerGetRemaining(t) + duration
+        endif
+
+        if remaining <= 0 then
+            // 剩余时间不足，立即移除无敌
+            call SetUnitInvulnerable(whichUnit, false)
+            call RemoveSavedHandle(GlobalHash, unitId, INVULNERABLE_TIMER_KEY)
+            call FlushChildHashtable(GlobalHash, GetHandleId(t))
+            call DestroyTimer(t)
+        else
+            call TimerStart(t, remaining, false, function RemoveInvulnerableCallback)
+        endif
+    else
+        // 首次设置，duration 必须为正数
+        if duration <= 0 then
+            set t = null
+            return
+        endif
+        set t = CreateTimer()
+        call SetUnitInvulnerable(whichUnit, true)
+        call SaveTimerHandle(GlobalHash, unitId, INVULNERABLE_TIMER_KEY, t)
+        call SaveUnitHandle(GlobalHash, GetHandleId(t), 0, whichUnit)
+        call TimerStart(t, duration, false, function RemoveInvulnerableCallback)
+    endif
+
+    set t = null
 endfunction
 
 endlibrary

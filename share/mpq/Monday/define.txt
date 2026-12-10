@@ -13,6 +13,8 @@ ArithmeticOperators=0,0,0,算数运算符,integer
 UnitAttributes=0,0,0,单位属性,integer
 HeroAttributes=0,0,0,英雄属性,integer
 
+DurationOption=0,0,0,持续时间选项,integer
+
 [TriggerParams]
 OperationType_0=0,OperationType,0,增加
 OperationType_1=0,OperationType,1,减少
@@ -47,3 +49,6 @@ HeroAttributes_0=0,HeroAttributes,0,力量
 HeroAttributes_1=0,HeroAttributes,1,敏捷
 HeroAttributes_2=0,HeroAttributes,2,智力
 HeroAttributes_3=0,HeroAttributes,3,等级
+
+DurationOption_0=0,DurationOption,0,设为
+DurationOption_1=0,DurationOption,1,增加
