@@ -1,0 +1,74 @@
+[UnitPoolExCreate]
+title = "创建空单位池"
+description = "创建一个空单位池并返回池ID"
+comment = "返回全局不重复的池ID，请自行保存到全局变量管理"
+category = TC_MondayUnitPool
+returns = integer
+
+[UnitPoolExGetKey]
+title = "获取单位池键"
+description = "根据键类型 ${Key} 和键值 ${Value} 获取固定单位池键"
+comment = "同一键类型和键值组合在当前游戏中始终返回同一个全局不重复的池ID"
+category = TC_MondayUnitPool
+returns = integer
+[[.args]]
+type = integer
+[[.args]]
+type = integer
+
+[UnitPoolExGetSize]
+title = "单位池中的单位类型数量"
+description = "单位池 ${池ID} 中的单位类型数量"
+comment = ""
+category = TC_MondayUnitPool
+returns = integer
+[[.args]]
+type = integer
+
+[UnitPoolExGetUnitCode]
+title = "获取单位池指定单位类型"
+description = "获取单位池 ${池ID} 中第 ${索引} 个单位类型"
+comment = "索引从1开始；池为空或索引无效时返回0"
+category = TC_MondayUnitPool
+returns = unitcode
+[[.args]]
+type = integer
+[[.args]]
+type = integer
+default = "1"
+
+[UnitPoolExGetRandomUnitCode]
+title = "单位池随机单位类型"
+description = "从单位池 ${池ID} 中随机获取一个单位类型（按权重：${是否按权重}）"
+comment = "池为空时返回0；关闭按权重后，池中所有单位类型等概率随机"
+category = TC_MondayUnitPool
+returns = unitcode
+[[.args]]
+type = integer
+[[.args]]
+type = boolean
+default = "true"
+
+[UnitPoolExPlaceUnit]
+title = "单位池随机创建单位"
+description = "从单位池 ${池ID} 中为 ${玩家} 随机创建单位到坐标 (${x}, ${y})，面朝 ${角度}（按权重：${是否按权重}）"
+comment = "池为空时返回空；关闭按权重后，池中所有单位类型等概率随机"
+category = TC_MondayUnitPool
+returns = unit
+[[.args]]
+type = integer
+[[.args]]
+type = player
+default = "GetTriggerPlayer"
+[[.args]]
+type = real
+default = "0"
+[[.args]]
+type = real
+default = "0"
+[[.args]]
+type = real
+default = "270"
+[[.args]]
+type = boolean
+default = "true"

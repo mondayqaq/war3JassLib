@@ -1,0 +1,77 @@
+[UnitPoolExDestroy]
+title = "销毁单位池"
+description = "销毁单位池 ${池ID}"
+comment = "清除该池的所有数据"
+category = TC_MondayUnitPool
+[[.args]]
+type = integer
+
+[UnitPoolExAdd]
+title = "单位池添加单位类型"
+description = "向单位池 ${池ID} 添加 权重为 ${权重} 的单位类型 ${单位类型}（去重：${去重}）"
+comment = "去重开启时，若池中已存在相同单位类型则跳过"
+category = TC_MondayUnitPool
+[[.args]]
+type = integer
+[[.args]]
+type = integer
+default = "100"
+[[.args]]
+type = unitcode
+[[.args]]
+type = boolean
+default = "false"
+
+[UnitPoolExRemove]
+title = "单位池移除单位类型"
+description = "从单位池 ${池ID} 中移除单位类型 ${单位类型}"
+comment = "若池中不存在该单位类型，则不做任何操作"
+category = TC_MondayUnitPool
+[[.args]]
+type = integer
+[[.args]]
+type = unitcode
+
+[UnitPoolExShuffle]
+title = "打乱单位池顺序"
+description = "打乱单位池 ${池ID} 中单位类型的顺序"
+comment = "使用 Fisher-Yates 算法；单位类型与权重会成对交换，总权重不变"
+category = TC_MondayUnitPool
+[[.args]]
+type = integer
+
+[UnitPoolExSetWeight]
+title = "单位池设置权重"
+description = "设置单位池 ${池ID} 中单位类型 ${单位类型} 的权重为 ${权重}"
+comment = "若单位类型不存在于池中，则不做任何操作"
+category = TC_MondayUnitPool
+[[.args]]
+type = integer
+[[.args]]
+type = unitcode
+[[.args]]
+type = integer
+default = "1"
+
+[UnitPoolExPlaceUnit]
+title = "单位池随机创建单位"
+description = "从单位池 ${池ID} 中为 ${玩家} 随机创建单位到坐标 (${x}, ${y})，面朝 ${角度}（按权重：${是否按权重}）"
+comment = "池为空时返回空；关闭按权重后，池中所有单位类型等概率随机"
+category = TC_MondayUnitPool
+[[.args]]
+type = integer
+[[.args]]
+type = player
+default = "GetTriggerPlayer"
+[[.args]]
+type = real
+default = "0"
+[[.args]]
+type = real
+default = "0"
+[[.args]]
+type = real
+default = "270"
+[[.args]]
+type = boolean
+default = "true"
